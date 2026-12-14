@@ -1,0 +1,498 @@
+<meta charset="utf-8">
+<title>Портфолио Гузель</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: editorial lookbook — wide asymmetric spreads, frameless photographs, quiet wine accent */
+:root {
+  --bg: #F2EEEC;
+  --surface: #FBF8F7;
+  --ink: #1E1517;
+  --muted: #73646A;
+  --line: #DCD1CF;
+  --wine: #552136;   /* бордовый из портфолио ChatGPT */
+  --on-wine: #FBF6F5;
+  --band: #552136;        /* бордовые полосы на всю ширину */
+  --on-band: #FBF4F5;
+  --band-muted: #D8BAC5;
+  --band-line: #774D5E;
+  --band-accent: #F0C3D2;
+  --display: "Prata", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --step-1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step1: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --step2: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem);
+  --step3: clamp(2.2rem, 1.6rem + 3vw, 4.2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #120E0F; --surface: #1B1517; --ink: #F2EAE8; --muted: #A99B9F; --line: #322729; --wine: #D58FAA; --on-wine: #1A0F12;
+    --band: #3A1423; --on-band: #F6ECEE; --band-muted: #C8A6B3; --band-line: #5C3141; --band-accent: #E3A7BD;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #120E0F; --surface: #1B1517; --ink: #F2EAE8; --muted: #A99B9F; --line: #322729; --wine: #D58FAA; --on-wine: #1A0F12;
+  --band: #3A1423; --on-band: #F6ECEE; --band-muted: #C8A6B3; --band-line: #5C3141; --band-accent: #E3A7BD;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: var(--step0); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--step3); letter-spacing: -0.01em; }
+h2 { font-size: var(--step2); }
+h3 { font-size: var(--step1); }
+p { margin: 0; max-width: 62ch; }
+.label { font-size: var(--step-1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5em; text-decoration: none; cursor: pointer;
+  font: 500 var(--step0)/1 var(--body); padding: 0.95em 1.4em; border: 1px solid var(--wine);
+  background: var(--wine); color: var(--on-wine);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.top .name { font-family: var(--display); font-size: var(--step1); }
+.top .tg { font-size: var(--step-1); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--wine); padding-bottom: 2px; }
+
+section { padding-block: clamp(48px, 7vw, 104px); border-bottom: 1px solid var(--line); }
+.head { display: grid; gap: 14px; margin-bottom: clamp(24px, 4vw, 44px); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.hero-text { display: grid; gap: 24px; min-width: 0; }
+.hero-text .lead { font-size: var(--step1); line-height: 1.45; color: var(--muted); font-family: var(--body); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.frame { position: relative; aspect-ratio: 3 / 4; max-height: 82vh; width: 100%; max-width: 480px; justify-self: end; background: var(--surface); }
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.sound {
+  position: absolute; right: 12px; bottom: 12px; font: 500 var(--step-1)/1 var(--body); letter-spacing: 0.06em;
+  padding: 0.7em 1em; border: 1px solid rgba(255,255,255,0.6); background: rgba(20,12,14,0.45); color: #fff; cursor: pointer;
+}
+.hero-note { font-size: var(--step-1); color: var(--muted); }
+
+/* compare */
+.compare-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.compare-grid > div { min-width: 0; }
+.compare { position: relative; aspect-ratio: 600 / 760; max-width: 100%; overflow: hidden; background: var(--surface); }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .after { clip-path: inset(0 0 0 var(--cut, 50%)); }
+.compare .bar { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); pointer-events: none; }
+.compare .tag { position: absolute; top: 12px; font: 500 var(--step-1)/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; padding: 0.55em 0.8em; background: rgba(20,12,14,0.55); color: #fff; }
+.compare .tag.l { left: 12px; } .compare .tag.r { right: 12px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.points { display: grid; gap: 14px; margin-top: 22px; padding: 0; list-style: none; }
+.points li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; }
+.points li::before { content: ""; width: 12px; height: 1px; background: var(--wine); transform: translateY(-4px); }
+
+/* series */
+.series { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.series figure, .duo figure, .beauty figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.series img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; object-position: 50% 0%; }
+figcaption { font-size: var(--step-1); color: var(--muted); }
+
+/* videos */
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.reels video { aspect-ratio: 9 / 16; width: 100%; object-fit: cover; background: var(--surface); }
+
+/* tasks */
+.task { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: start; padding-block: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+.task:first-of-type { border-top: 0; padding-top: 0; }
+.task > div { min-width: 0; display: grid; gap: 12px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.trio figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.duo img, .trio img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; object-position: 50% 0%; }
+.beauty { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.beauty img, .beauty video { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--surface); }
+.ad { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 380px; max-height: 80vh; background: var(--surface); }
+.ad video { width: 100%; height: 100%; object-fit: cover; }
+.ad.wide { aspect-ratio: 16 / 9; max-width: 100%; max-height: none; }
+
+/* бордовые полосы на всю ширину: верх страницы и заголовок «Концепты» в середине (ролики под ним на светлом) */
+.band {
+  --ink: var(--on-band); --muted: var(--band-muted); --line: var(--band-line); --wine: var(--band-accent);
+  background: var(--band); color: var(--ink);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band-top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.band section { border-bottom: 0; }
+.band .head { margin-bottom: 0; }
+.band .btn { background: var(--on-band); color: var(--band); border-color: var(--on-band); }
+.band .btn.ghost { background: transparent; color: var(--on-band); border-color: var(--band-muted); }
+.band .frame, .band .ad { background: rgba(0, 0, 0, 0.18); }
+
+/* offer */
+.offer { background: var(--band); color: var(--on-band); --muted: var(--band-muted); --wine: var(--band-accent); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-block: 0; border-bottom: 0; }
+.offer .inner { max-width: 1180px; margin: 0 auto; padding-block: clamp(48px, 7vw, 96px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: end; }
+.offer .label { color: inherit; opacity: 0.75; }
+.offer p { opacity: 0.9; }
+.offer .btn { background: var(--on-band); color: var(--band); border-color: var(--on-band); justify-self: start; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+.steps li { display: grid; gap: 10px; align-content: start; border-top: 1px solid var(--ink); padding-top: 16px; min-width: 0; }
+.steps li::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: var(--step2); color: var(--wine); line-height: 1; }
+.steps h3 { font-family: var(--body); font-weight: 600; font-size: var(--step0); }
+.steps p { color: var(--muted); font-size: var(--step-1); line-height: 1.55; }
+
+/* formats + about */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); }
+.two > div { min-width: 0; display: grid; gap: 18px; align-content: start; }
+.formats { list-style: none; padding: 0; margin: 0; display: grid; }
+.formats li { display: grid; grid-template-columns: 5.5em 1fr; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.formats b { font-family: var(--display); font-weight: 400; font-size: var(--step1); color: var(--wine); font-variant-numeric: tabular-nums; }
+.about p + p { margin-top: 12px; }
+
+/* hero proof points */
+.proof { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid var(--line); padding-top: 18px; }
+.proof li { display: grid; gap: 4px; min-width: 0; }
+.proof b { font-family: var(--display); font-weight: 400; font-size: var(--step1); color: var(--wine); line-height: 1.2; }
+.proof span { font-size: var(--step-1); color: var(--muted); line-height: 1.45; }
+.sub { font-family: var(--body); font-size: var(--step1); line-height: 1.35; color: var(--ink); margin-top: -8px; }
+.credit { font-family: var(--display); font-size: var(--step1); color: var(--wine); margin-top: 18px; }
+.coop { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
+.coop li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.coop h3 { font-size: var(--step2); }
+.coop p { color: var(--muted); align-self: center; }
+@media (max-width: 860px) { .coop li { grid-template-columns: 1fr; } }
+.top .role { font-family: var(--body); font-size: var(--step-1); color: var(--muted); margin-left: 10px; letter-spacing: 0.02em; }
+
+/* case details */
+.case { display: grid; grid-template-columns: 7.2em 1fr; gap: 10px 16px; margin: 4px 0 0; }
+.case dt { font-size: var(--step-1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.case dd { margin: 0; font-size: var(--step0); line-height: 1.55; min-width: 0; }
+.tag { font-size: var(--step-1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--wine); }
+
+/* faq */
+.faq { display: grid; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font-family: var(--display); font-size: var(--step1); line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--wine); font-family: var(--body); font-size: var(--step1); line-height: 1; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { padding-bottom: 18px; color: var(--muted); }
+
+/* contact */
+.contact { display: grid; gap: 22px; justify-items: start; }
+.handle { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.handle code { font: 500 var(--step1)/1.2 var(--body); user-select: all; padding: 0.5em 0.8em; background: var(--surface); border: 1px solid var(--line); }
+.copy { font: 500 var(--step-1)/1 var(--body); padding: 0.8em 1em; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.copied { font-size: var(--step-1); color: var(--muted); min-height: 1.2em; }
+footer { padding-block: 28px 40px; font-size: var(--step-1); color: var(--muted); display: grid; gap: 6px; }
+
+@media (max-width: 860px) {
+  .hero, .compare-grid, .task, .two, .offer .inner { grid-template-columns: 1fr; }
+  .frame { justify-self: stretch; max-width: none; max-height: none; }
+  .series, .reels { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .proof { grid-template-columns: 1fr; gap: 12px; }
+  .sub { font-family: var(--body); font-size: var(--step1); line-height: 1.35; color: var(--ink); margin-top: -8px; }
+.credit { font-family: var(--display); font-size: var(--step1); color: var(--wine); margin-top: 18px; }
+.coop { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
+.coop li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.coop h3 { font-size: var(--step2); }
+.coop p { color: var(--muted); align-self: center; }
+@media (max-width: 860px) { .coop li { grid-template-columns: 1fr; } }
+.top .role { display: none; }
+}
+@media (max-width: 420px) {
+  .steps { grid-template-columns: 1fr; }
+  .case { grid-template-columns: 1fr; gap: 2px 0; }
+  .case dd + dt { margin-top: 10px; }
+  .formats li { grid-template-columns: 4.5em 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
+
+<div class="band band-top">
+<div class="wrap">
+  <header class="top">
+    <span class="name">Гузель<span class="role">ИИ-продакшн для брендов одежды</span></span>
+    <a class="tg" href="https://t.me/ImaevaGuzel" target="_blank" rel="noopener">Telegram</a>
+  </header>
+
+  <section class="hero" aria-label="Главное">
+    <div class="hero-text">
+      <span class="label">Избранные работы · 2026</span>
+      <h1>Beauty &amp; Fashion</h1>
+      <p class="sub">AI-креатор для брендов косметики и одежды</p>
+      <p class="lead">Создаю рекламные серии, в которых видны оттенок на губах, фактура ткани и характер коллекции. Фото и видео на живой модели, без студии, кастинга и выезда.</p>
+      <ul class="proof">
+        <li><b>Одна модель</b><span>лицо держится во всей серии и в видео</span></li>
+        <li><b>Точная вещь</b><span>цвет, фактура и детали как на оригинале</span></li>
+        <li><b>Фото и видео</b><span>форматы для маркетплейсов и Instagram</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="https://t.me/ImaevaGuzel" target="_blank" rel="noopener">Обсудить съёмку в Telegram</a>
+        <a class="btn ghost" href="#works">Смотреть работы</a>
+      </div>
+    </div>
+    <div class="frame">
+      <img src="assets/hero_photo.jpg" alt="Модель в бордовом бархатном платье с длинным шлейфом оглядывается через плечо в солнечном зале дворца">
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="wrap">
+  <section id="works" aria-labelledby="series-h">
+    <div class="head">
+      <span class="label">Своя модель бренда</span>
+      <h2 id="series-h">Одно лицо во всей серии, от карточки до рекламы</h2>
+      <p>Подбираю модель под ваш бренд и держу её лицо, фигуру и образ от кадра к кадру. Серию можно ставить в одну карточку товара, в лукбук и в рекламу: покупатель везде видит одну и ту же девушку, меняются только поза и ракурс.</p>
+    </div>
+    <div class="series">
+      <figure><img src="assets/nika_front.jpg" alt="Модель в бордовом бархатном платье стоит лицом к камере в зале дворца" loading="lazy"><figcaption>Лицом к камере</figcaption></figure>
+      <figure><img src="assets/nika_walk.jpg?v=2" alt="Та же модель стоит в профиль у высокого окна, рука в перчатке лежит на раме" loading="lazy"><figcaption>В профиль у окна</figcaption></figure>
+      <figure><img src="assets/nika_shoulder.jpg" alt="Та же модель оглядывается через плечо и придерживает юбку рукой в перчатке" loading="lazy"><figcaption>Взгляд через плечо</figcaption></figure>
+      <figure><img src="assets/nika_portrait.jpg" alt="Портрет той же модели крупным планом" loading="lazy"><figcaption>Портрет крупно</figcaption></figure>
+    </div>
+    <p class="credit">Арт-дирекшн и AI-визуализация коллекционного образа</p>
+  </section>
+
+</div>
+
+<div class="band">
+<div class="wrap">
+  <section aria-labelledby="tasks-h">
+    <div class="head">
+      <span class="label">Кейсы</span>
+      <h2 id="tasks-h">Концепты под задачи брендов</h2>
+      <p>Марки на этой странице я придумала для портфолио. Каждый кейс показывает, как будет выглядеть съёмка вашего товара: от рекламы косметики до детской одежды.</p>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="wrap">
+  <section aria-label="Кейсы брендов">
+    <div class="task">
+      <div>
+        <span class="tag">Реклама косметики · VELÉA</span>
+        <h3>Ролик для блеска для губ</h3>
+        <dl class="case">
+          <dt>Задача</dt><dd>Показать, что ИИ справляется с самым сложным в бьюти-рекламе: крупными планами губ, блеском и кожей.</dd>
+          <dt>Решение</dt><dd>15 сцен в ритме настоящей рекламы: кисточка, флакон, журнальные кадры, финал у огромного флакона. Цвет блеска на губах и во флаконе одинаковый во всех кадрах, кожа живая, без пластика.</dd>
+          <dt>Результат</dt><dd>Ролик 16 секунд под музыку, горизонтальная версия и вертикальная для рилс.</dd>
+        </dl>
+      </div>
+      <div class="ad wide">
+        <video id="velea" src="assets/beauty_velea.mp4" poster="assets/beauty_velea_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Рекламный ролик блеска для губ VELÉA: модель наносит блеск, флакон крупно, в финале она подходит к огромному флакону"></video>
+        <button class="sound" data-for="velea" type="button" aria-pressed="false">Включить звук</button>
+      </div>
+    </div>
+
+    <div class="task">
+      <div>
+        <span class="tag">Реклама меха · AURÉLIE</span>
+        <h3>Ролик для запуска коллекции шуб</h3>
+        <dl class="case">
+          <dt>Задача</dt><dd>Ролик, где главные герои мех и настроение зимы, а модель узнаваема в каждом кадре.</dd>
+          <dt>Решение</dt><dd>Оживила фото модели на снегу и сохранила её лицо по образцу. Вернула меху чёткие ворсинки и тёплый цвет, как на исходном фото. Добавила логотип, надписи и заставку бренда.</dd>
+          <dt>Результат</dt><dd>Ролик 10 секунд в формате 9:16 для рилс и таргетированной рекламы.</dd>
+        </dl>
+      </div>
+      <div class="ad">
+        <video id="aurelie" src="assets/fur_aurelie.mp4" poster="assets/fur_aurelie_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Рекламный ролик шубы AURÉLIE: модель лежит на снегу в кремовой лисьей шубе, в конце заставка «Мех, который греет»"></video>
+        <button class="sound" data-for="aurelie" type="button" aria-pressed="false">Включить звук</button>
+      </div>
+    </div>
+
+    <div class="task">
+      <div>
+        <span class="tag">Детская одежда</span>
+        <h3>Новогодняя коллекция на ребёнке</h3>
+        <dl class="case">
+          <dt>Задача</dt><dd>Показать праздничные платья и свитер в тёплой новогодней атмосфере.</dd>
+          <dt>Решение</dt><dd>Сказочные сцены с ёлкой и ягнёнком, одна девочка во всей серии, крой и цвет вещей переданы точно.</dd>
+          <dt>Результат</dt><dd>Серия для карточек и праздничной рекламы без детской съёмки, где ребёнок устаёт через полчаса.</dd>
+        </dl>
+      </div>
+      <div class="trio">
+        <figure><img src="assets/kids_lamb.jpg" alt="Девочка в бордовом бархатном платье с ягнёнком у ёлки" loading="lazy"><figcaption>Праздничное платье</figcaption></figure>
+        <figure><img src="assets/kids_blue.jpg" alt="Девочка в голубом многоярусном платье с шахматным конём" loading="lazy"><figcaption>Нарядное платье</figcaption></figure>
+        <figure><img src="assets/kids_red.jpg" alt="Девочка в красном свитере с ягнёнком" loading="lazy"><figcaption>Новогодняя фотосессия</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="task">
+      <div>
+        <span class="tag">Верхняя одежда</span>
+        <h3>Зимние кадры для шуб</h3>
+        <dl class="case">
+          <dt>Задача</dt><dd>Сезонные кадры без выезда на заснеженную локацию и аренды студии.</dd>
+          <dt>Решение</dt><dd>Модель на солнечном снегу, морозный свет, крупно видна фактура меха.</dd>
+          <dt>Результат</dt><dd>Кадры для карточек товара и рекламы в форматах 3:4 и 4:5.</dd>
+        </dl>
+      </div>
+      <div class="duo">
+        <figure><img src="assets/ad_fur.jpg" alt="Модель в светлой меховой шубе на снегу" loading="lazy"><figcaption>Шуба на снегу</figcaption></figure>
+        <figure><img src="assets/ad_fur2.jpg" alt="Модель в меховой шубе и белом кружевном корсете на снегу" loading="lazy"><figcaption>Шуба и кружевной корсет</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="task">
+      <div>
+        <span class="tag">Нейрофотосессия</span>
+        <h3>Образы для лица бренда</h3>
+        <dl class="case">
+          <dt>Задача</dt><dd>Разные образы для одного человека без студии, стилиста и аренды платьев.</dd>
+          <dt>Решение</dt><dd>Одно лицо в каждом кадре: яркий сценический костюм, вечернее платье из органзы.</dd>
+          <dt>Результат</dt><dd>Серия для соцсетей, сайта и личного бренда.</dd>
+        </dl>
+      </div>
+      <div class="duo">
+        <figure><img src="assets/ad_circus.jpg" alt="Девушка в бордовом корсете и цилиндре с перьями" loading="lazy"><figcaption>Образ для блогера</figcaption></figure>
+        <figure><img src="assets/ns_pink.jpg" alt="Та же девушка в розовом платье из органзы" loading="lazy"><figcaption>Платье «Розовый зефир»</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="coop-h">
+    <div class="head">
+      <span class="label">Сотрудничество</span>
+      <h2 id="coop-h">Что можно заказать</h2>
+    </div>
+    <ul class="coop">
+      <li><h3>Запуск бьюти-продукта</h3><p>Главный рекламный кадр, продукт крупным планом и кадр нанесения.</p></li>
+      <li><h3>Визуальная серия коллекции</h3><p>Образ в полный рост, второй ракурс и детали отделки.</p></li>
+      <li><h3>Концепция кампании</h3><p>Визуальная идея, подбор референсов и последовательность сцен.</p></li>
+    </ul>
+  </section>
+</div>
+
+<section class="offer" aria-labelledby="offer-h">
+  <div class="inner">
+    <div style="display:grid;gap:16px">
+      <span class="label">Попробовать на своей вещи</span>
+      <h2 id="offer-h">Пришлите ссылку на вашу вещь, и я сделаю первый кадр с ней бесплатно</h2>
+      <p>Вы увидите на модели свой товар, а не чужие примеры, и спокойно решите, подходит ли вам такой формат.</p>
+    </div>
+    <a class="btn" href="https://t.me/ImaevaGuzel" target="_blank" rel="noopener">Прислать вещь в Telegram</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section aria-labelledby="steps-h">
+    <div class="head">
+      <span class="label">Как мы работаем</span>
+      <h2 id="steps-h">Четыре шага от вашей вещи до готовой серии</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Бриф</h3><p>Вы присылаете фото вещи на вешалке, манекене или ссылку на карточку и рассказываете, для чего нужны кадры.</p></li>
+      <li><h3>Концепция</h3><p>Предлагаю модель, место, позы и настроение под ваш бренд и площадку.</p></li>
+      <li><h3>Проба</h3><p>Показываю пробные кадры. Правки вносим до того, как я делаю всю серию.</p></li>
+      <li><h3>Сдача</h3><p>Отдаю фото и видео в нужных форматах, готовые к загрузке.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="formats-h">
+    <div class="two">
+      <div>
+        <span class="label">Что вы получаете</span>
+        <h2 id="formats-h">Форматы под каждую площадку</h2>
+        <ul class="formats">
+          <li><b>3:4</b><span>Фото для карточек Wildberries и Ozon</span></li>
+          <li><b>4:5</b><span>Посты в Instagram и лента бренда</span></li>
+          <li><b>9:16</b><span>Видео для рилс, сторис и видеообложек</span></li>
+          <li><b>16:9</b><span>Баннеры и горизонтальные ролики для сайта и рекламы</span></li>
+        </ul>
+      </div>
+      <div class="about">
+        <span class="label">Обо мне</span>
+        <h2>Смотрю на кадр глазами продавца</h2>
+        <p>Меня зовут Гузель. У меня был свой магазин на Wildberries, поэтому я знаю, какой кадр продаёт вещь: видно ли товар, верит ли ему покупатель, выделяется ли карточка среди соседних.</p>
+        <p>Сейчас я делаю фото и видео для брендов в нейросетях Gemini, Nano Banana, Kling и ChatGPT и довожу каждый кадр до вида настоящей съёмки.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-h" style="border-bottom:0">
+    <div class="contact">
+      <span class="label">Связаться</span>
+      <h2 id="contact-h">Обсудим ваш продукт?</h2>
+      <p>Пришлите в Telegram фото продукта, задачу и дату запуска.</p>
+      <div class="handle">
+        <code id="handle">t.me/ImaevaGuzel</code>
+        <button class="copy" id="copy" type="button">Скопировать</button>
+        <a class="btn" href="https://t.me/ImaevaGuzel" target="_blank" rel="noopener">Написать</a>
+      </div>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Все изображения и видео на странице созданы с помощью нейросетей.</span>
+    <span>Вещи в примерах — концепты для портфолио, а не заказы брендов.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var cut = document.getElementById('cut');
+  var cmp = document.getElementById('compare');
+  if (cut && cmp) {
+    var set = function () { cmp.style.setProperty('--cut', cut.value + '%'); };
+    cut.addEventListener('input', set); set();
+  }
+  var soundBtns = document.querySelectorAll('.sound[data-for]');
+  var setBtn = function (btn, v) {
+    btn.textContent = v.muted ? 'Включить звук' : 'Выключить звук';
+    btn.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+  };
+  soundBtns.forEach(function (btn) {
+    var v = document.getElementById(btn.getAttribute('data-for'));
+    if (!v) return;
+    btn.addEventListener('click', function () {
+      var turnOn = v.muted;
+      // звук только у одного ролика сразу
+      soundBtns.forEach(function (other) {
+        var ov = document.getElementById(other.getAttribute('data-for'));
+        if (ov && ov !== v) { ov.muted = true; setBtn(other, ov); }
+      });
+      v.muted = !turnOn;
+      if (turnOn) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      setBtn(btn, v);
+    });
+  });
+  var copy = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var handle = document.getElementById('handle');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var text = 'https://t.me/ImaevaGuzel';
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(handle);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        out.textContent = 'Ссылка выделена, скопируйте её.';
+      };
+      try {
+        navigator.clipboard.writeText(text).then(function () { out.textContent = 'Ссылка скопирована.'; }, fallback);
+      } catch (e) { fallback(); }
+    });
+  }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  }
+})();
+</script>
