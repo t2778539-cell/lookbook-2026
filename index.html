@@ -1,6 +1,21 @@
+<!doctype html>
+<html lang="ru">
 <meta charset="utf-8">
-<title>Портфолио Гузель</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гузель — ИИ-продакшн для брендов одежды и косметики</title>
+<meta name="description" content="Фото и видео для брендов одежды и косметики на одной модели, без студии и кастинга. Примеры работ, этапы и форматы.">
+<meta name="theme-color" content="#552136">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Гузель · ИИ-продакшн">
+<meta property="og:title" content="Гузель — ИИ-продакшн для брендов одежды и косметики">
+<meta property="og:description" content="Фото и видео на одной модели, без студии и кастинга. Примеры работ, этапы и форматы.">
+<meta property="og:url" content="https://t2778539-cell.github.io/lookbook-2026/">
+<meta property="og:image" content="https://t2778539-cell.github.io/lookbook-2026/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23552136'/%3E%3Ctext x='32' y='46' font-size='42' text-anchor='middle' fill='%23FBF6F5' font-family='Georgia,serif'%3E%D0%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap">
@@ -105,6 +120,12 @@ section { padding-block: clamp(48px, 7vw, 104px); border-bottom: 1px solid var(-
 .series img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; object-position: 50% 0%; }
 figcaption { font-size: var(--step-1); color: var(--muted); }
 
+/* detail */
+.detail { display: grid; grid-template-columns: 1.33fr 1fr 1fr; gap: 12px; align-items: start; }
+.detail figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.detail img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; }
+.detail video { aspect-ratio: 9 / 16; width: 100%; object-fit: cover; background: var(--surface); }
+
 /* videos */
 .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .reels video { aspect-ratio: 9 / 16; width: 100%; object-fit: cover; background: var(--surface); }
@@ -169,10 +190,14 @@ figcaption { font-size: var(--step-1); color: var(--muted); }
 .sub { font-family: var(--body); font-size: var(--step1); line-height: 1.35; color: var(--ink); margin-top: -8px; }
 .credit { font-family: var(--display); font-size: var(--step1); color: var(--wine); margin-top: 18px; }
 .coop { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line); }
-.coop li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.coop > li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .coop h3 { font-size: var(--step2); }
-.coop p { color: var(--muted); align-self: center; }
-@media (max-width: 860px) { .coop li { grid-template-columns: 1fr; } }
+.coop .for { display: block; margin-top: 8px; color: var(--muted); font-size: var(--step-1); }
+.coop .inc { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; align-content: center; color: var(--muted); }
+.coop .inc li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; }
+.coop .inc li::before { content: ""; width: 12px; height: 1px; background: var(--wine); transform: translateY(-4px); }
+.coop-note { margin-top: 22px; color: var(--muted); font-size: var(--step-1); }
+@media (max-width: 860px) { .coop > li { grid-template-columns: 1fr; } }
 .top .role { font-family: var(--body); font-size: var(--step-1); color: var(--muted); margin-left: 10px; letter-spacing: 0.02em; }
 
 /* case details */
@@ -202,6 +227,9 @@ footer { padding-block: 28px 40px; font-size: var(--step-1); color: var(--muted)
   .hero, .compare-grid, .task, .two, .offer .inner { grid-template-columns: 1fr; }
   .frame { justify-self: stretch; max-width: none; max-height: none; }
   .series, .reels { grid-template-columns: 1fr 1fr; }
+  .detail { grid-template-columns: 1fr 1fr; }
+  .detail figure:first-child { grid-column: 1 / -1; }
+  .detail figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
   .steps { grid-template-columns: 1fr 1fr; }
   .proof { grid-template-columns: 1fr; gap: 12px; }
   .sub { font-family: var(--body); font-size: var(--step1); line-height: 1.35; color: var(--ink); margin-top: -8px; }
@@ -268,6 +296,19 @@ footer { padding-block: 28px 40px; font-size: var(--step-1); color: var(--muted)
       <figure><img src="assets/nika_portrait.jpg" alt="Портрет той же модели крупным планом" loading="lazy"><figcaption>Портрет крупно</figcaption></figure>
     </div>
     <p class="credit">Арт-дирекшн и AI-визуализация коллекционного образа</p>
+  </section>
+
+  <section aria-labelledby="detail-h">
+    <div class="head">
+      <span class="label">Точная вещь</span>
+      <h2 id="detail-h">Вышивка, жемчуг и бархат видны крупно и в движении</h2>
+      <p>Платье не «плывёт» от кадра к кадру: рисунок отделки, цвет и фактура остаются теми же на фото и на видео. Так покупатель видит вещь, которую получит.</p>
+    </div>
+    <div class="detail">
+      <figure><img src="assets/model_detail.jpg" alt="Крупный план корсета: бордовый бархат, кремовая вышивка, ряд жемчужных пуговиц, рука с кольцом придерживает оборку" loading="lazy"><figcaption>Деталь отделки крупно</figcaption></figure>
+      <figure><video src="assets/clip_detail.mp4" poster="assets/clip_detail_poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Видео: камера скользит по корсету с вышивкой и жемчужными пуговицами"></video><figcaption>Видео: фактура вблизи</figcaption></figure>
+      <figure><video src="assets/clip_back.mp4" poster="assets/clip_back_poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Видео: платье со шлейфом, вид со спины"></video><figcaption>Видео: вид сзади, шлейф</figcaption></figure>
+    </div>
   </section>
 
 </div>
@@ -374,10 +415,35 @@ footer { padding-block: 28px 40px; font-size: var(--step-1); color: var(--muted)
       <h2 id="coop-h">Что можно заказать</h2>
     </div>
     <ul class="coop">
-      <li><h3>Запуск бьюти-продукта</h3><p>Главный рекламный кадр, продукт крупным планом и кадр нанесения.</p></li>
-      <li><h3>Визуальная серия коллекции</h3><p>Образ в полный рост, второй ракурс и детали отделки.</p></li>
-      <li><h3>Концепция кампании</h3><p>Визуальная идея, подбор референсов и последовательность сцен.</p></li>
+      <li>
+        <div><h3>Запуск бьюти-продукта</h3><span class="for">Для новинки: блеск, помада, уход</span></div>
+        <ul class="inc">
+          <li>Главный рекламный кадр</li>
+          <li>Продукт крупным планом</li>
+          <li>Кадр нанесения на коже и губах</li>
+          <li>Короткий ролик по желанию</li>
+        </ul>
+      </li>
+      <li>
+        <div><h3>Визуальная серия коллекции</h3><span class="for">Для карточек товара и лукбука</span></div>
+        <ul class="inc">
+          <li>Образ в полный рост и второй ракурс</li>
+          <li>Детали отделки и фактуры крупно</li>
+          <li>Одна модель во всех кадрах</li>
+          <li>Файлы под Wildberries, Ozon и Instagram</li>
+        </ul>
+      </li>
+      <li>
+        <div><h3>Концепция кампании</h3><span class="for">Для запуска, сезона или рекламы</span></div>
+        <ul class="inc">
+          <li>Визуальная идея и настроение</li>
+          <li>Подбор референсов</li>
+          <li>Последовательность сцен</li>
+          <li>Пробные кадры до полной серии</li>
+        </ul>
+      </li>
     </ul>
+    <p class="coop-note">В любом заказе: пробные кадры до полной серии, правки на этапе пробы, готовые файлы в нужных форматах. Стоимость и срок называю после брифа, когда вижу вашу вещь и задачу.</p>
   </section>
 </div>
 
